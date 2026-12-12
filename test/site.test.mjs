@@ -77,6 +77,13 @@ test('untrusted Markdown cannot inject HTML, script URLs, images or event handle
   assert.ok(result.includes('href="https://example.com/pixel.png"'));
 });
 
+test('source <br> separators in table cells render as line breaks without enabling raw HTML', () => {
+  const text = '| Framework | Mapping |\n| --- | --- |\n| NIST | AC-2, <br>AC-3<BR/>AC-5 <br onclick=x>end |';
+  const result = renderMarkdown(text, 'wiki/test.md', new Set(), siteUrl()).html;
+  assert.ok(result.includes('<td>AC-2, <br>\nAC-3<br>\nAC-5 &lt;br onclick=x&gt;end</td>'), result);
+  assert.ok(!read('wiki/controls/64.html').includes('&lt;br&gt;'));
+});
+
 test('deployment is allowlisted and does not publish source code or private run configuration', () => {
   for (const path of ['src/server.mjs', 'node_modules', '.git', '.impeccable', 'private', 'audits', 'PRODUCT.md', 'sources/compendium.json']) assert.ok(!existsSync(join(build.output, path)), path);
   assert.ok(existsSync(join(build.output, 'data/catalog.json')));
