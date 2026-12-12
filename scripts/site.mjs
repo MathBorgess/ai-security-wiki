@@ -29,6 +29,19 @@ export function siteUrl(value = DEFAULT_URL) {
 
 export function renderMarkdown(text, source, sources, base, markdown = false) {
   const md = new MarkdownIt({ html: false, linkify: false, typographer: false });
+  // Source table cells use a bare <br> for line breaks; render only that tag, keeping raw HTML disabled.
+  md.core.ruler.push('source_line_breaks', state => {
+    for (const block of state.tokens) {
+      if (block.type !== 'inline' || !block.children) continue;
+      block.children = block.children.flatMap(token => {
+        if (token.type !== 'text' || !/<br\s*\/?>/i.test(token.content)) return [token];
+        return token.content.split(/<br\s*\/?>/i).flatMap((part, index) => {
+          const text = Object.assign(new state.Token('text', '', 0), { content: part });
+          return index ? [new state.Token('hardbreak', 'br', 0), text] : [text];
+        });
+      });
+    }
+  });
   const headings = [];
   const used = new Map();
   const rewrite = href => {

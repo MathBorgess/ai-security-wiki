@@ -37,7 +37,7 @@ blockquote{margin:1.5rem 0;padding:1rem 1.5rem;background:var(--wash);border-lef
 .table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:1rem;font-variant-numeric:tabular-nums;margin:1.5rem 0;line-height:1.45}
 th{text-align:left;background:var(--wash);font-weight:650}td,th{padding:.8rem .7rem;border-bottom:1px solid var(--rule);vertical-align:top;overflow-wrap:anywhere}
 caption{text-align:left;font-size:.9rem;color:var(--muted);padding-bottom:.5rem}
-#reference-list td:first-child{white-space:nowrap;width:135px}#reference-list td:last-child{width:85px;color:var(--muted)}
+#reference-list td:first-child{white-space:nowrap;width:135px}#reference-list td:last-child{width:85px;white-space:nowrap;color:var(--muted)}
 #reference-list tbody tr:hover{background:var(--wash)}#reference-list td a{display:block;text-decoration:none}#reference-list td a:hover{text-decoration:underline}
 .contents{font-size:.9rem;align-self:start;position:sticky;top:1.5rem;color:var(--muted)}.contents p{font-weight:650}.contents ol{padding:0;list-style:none;line-height:1.4}.contents a{color:var(--muted);text-decoration:none}.contents a:hover{text-decoration:underline}.home .contents{display:none}
 .document-tools{display:flex;flex-wrap:wrap;gap:1rem;margin-top:3rem;padding-top:1rem;border-top:1px solid var(--rule);font-size:.95rem}
