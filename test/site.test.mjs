@@ -4,6 +4,7 @@ import { mkdtempSync, readFileSync, existsSync, readdirSync, rmSync } from 'node
 import { tmpdir } from 'node:os';
 import { resolve, join } from 'node:path';
 import { buildSite, DEFAULT_URL, publicSources, renderMarkdown, siteUrl } from '../scripts/site.mjs';
+import { researchReferences } from '../src/references.mjs';
 
 const temporary = mkdtempSync(join(tmpdir(), 'ai-security-site-test-'));
 const build = buildSite({ output: join(temporary, 'public') });
@@ -11,11 +12,11 @@ const read = path => readFileSync(join(build.output, path), 'utf8');
 after(() => rmSync(temporary, { recursive: true }));
 
 test('static site exposes every source record in HTML and Markdown without JavaScript', () => {
-  assert.equal(build.referenceCount, 176);
+  assert.equal(build.referenceCount, 180);
   assert.equal(build.pageCount, publicSources().length);
   const home = read('index.html');
   assert.equal((home.match(/<tr data-kind="(?:Risk|Control)"/g) || []).length, 170);
-  assert.equal((home.match(/<tr data-kind="Reference"/g) || []).length, 6);
+  assert.equal((home.match(/<tr data-kind="Reference"/g) || []).length, 10);
   for (const page of build.pages) {
     const file = new URL(page.url).pathname.replace('/ai-security-wiki/', '') || 'index.html';
     const html = read(file);
@@ -45,6 +46,21 @@ test('research pages, search entries and machine provenance are published togeth
   assert.equal(manifest.inspected_on, '2026-10-23');
   assert.deepEqual(manifest.sources.map(s => s.id), ['S7', 'S8', 'S9']);
   assert(read('THIRD_PARTY_NOTICES.txt').includes('Copyright (c) 2025-2026 Cloudflare, Inc.'));
+});
+
+test('every study guide under wiki/research is indexed in homepage search', () => {
+  const home = read('index.html');
+  const tbody = home.match(/<table id="reference-list">[\s\S]*?<tbody>([\s\S]*?)<\/tbody>/)?.[1] || '';
+  const researchFiles = publicSources().filter(path => path.startsWith('wiki/research/'));
+  const indexedPaths = new Set(researchReferences.map(r => r.path));
+  for (const source of researchFiles) {
+    assert(indexedPaths.has(source), `${source} must be registered in researchReferences`);
+    const htmlPath = source.replace(/\.md$/, '.html');
+    assert(tbody.includes(`data-kind="Reference"`), 'homepage table must render Reference rows');
+    assert(tbody.includes(htmlPath), `${htmlPath} must appear in homepage #reference-list`);
+  }
+  assert.match(tbody, /spikee-evaluation\.html[\s\S]*?spikee/i);
+  assert.match(tbody, /jason-haddix\.html[\s\S]*?Jason Haddix/i);
 });
 
 test('published internal links, alternates, assets and sitemap resolve to generated files', () => {

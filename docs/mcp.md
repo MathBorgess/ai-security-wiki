@@ -54,7 +54,7 @@ Results carry framework version, snapshot date and source provenance. Tool annot
 
 - `dasf://overview`: inventory, provenance, workflow and source discrepancies.
 - `dasf://risk/{id}` and `dasf://control/{id}`: all 170 full Markdown records with source citations.
-- `dasf://wiki/{name}`: 19 allowlisted references, including methodology, source issues, skill references and six complementary research guides/templates.
+- `dasf://wiki/{name}`: 23 allowlisted references, including methodology, source issues, skill references and complementary research and study guides/templates.
 - Prompt `audit-ai-security`: loads the method and starts classification; an optional system_description is explicitly untrusted data.
 - Prompt `explain-security-finding`: asks for a risk_id and optional `en`/`pt-BR` language.
 
@@ -64,6 +64,6 @@ The portable directory `skills/audit-ai-security` can be registered by a host ac
 
 To discover the research, call `search_knowledge` with `{"query":"Cloudflare","kind":"reference"}`, then `get_reference` with a returned `name`, such as `cloudflare-audit`. Reference results include project/source provenance and pinned revisions where applicable. Default `kind: "all"` searches both the DASF catalog and reference text; `risk` and `control` remain catalog-only. Reference matches do not change scoping counts or official applicability. The `dasf://wiki/` namespace includes project adaptations and does not imply DASF authorship.
 
-The additional names are `security-research`, `pentagi`, `cloudflare-audit`, `red-blue-field`, `evidence-playbook` and `coverage-template`. `build_audit_plan` and `investigate_risk` link to the supplemental method. The server still has ten read-only tools and no upstream fetch, installation, target scanning or audit execution.
+The additional names are `security-research`, `pentagi`, `cloudflare-audit`, `red-blue-field`, `evidence-playbook`, `coverage-template`, `jason-haddix`, `jhaddix-inventory`, `jason-haddix-media` and `spikee-evaluation`. `build_audit_plan` and `investigate_risk` link to the supplemental method. The server still has ten read-only tools and no upstream fetch, installation, target scanning or audit execution.
 
 The MCP provides grounded reference material and proposed checks. The agent must gather actual architecture and evidence with its own authorized tools, assess applicability, tailor changes and explain the mechanism in the user’s language. A string containing an observation is not independent verification. The server never claims that a proposed check ran.

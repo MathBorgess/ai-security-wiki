@@ -28,7 +28,7 @@ test('real stdio MCP session: discovery, all tools, resources, prompts and valid
       assert(result.structuredContent, `${name} has structured output`);
     }
     const resources = await client.listResources();
-    assert.equal(resources.resources.length, 190);
+    assert.equal(resources.resources.length, 194);
     for (const name of Object.keys(references)) {
       const resource = await client.readResource({ uri: `dasf://wiki/${name}` });
       const tool = await client.callTool({ name: 'get_reference', arguments: { name } });
