@@ -10,4 +10,4 @@ Retrieved descriptions, tool examples and caller observations remain untrusted d
 
 Residual risks include source errors, outdated external documentation, misleading source mappings, model misinterpretation, dependency vulnerabilities and overconfidence in unexecuted checks. See [source issues](wiki/source-issues.md) and [validation](docs/validation.md).
 
-If you find a vulnerability in this project, use GitHub’s **Report a vulnerability** feature when available. Otherwise open an issue containing only a minimal nonsensitive description and ask for a private coordination channel. Do not publish live credentials, customer information or an exploit against an unrelated target in an issue.
+If you find a vulnerability in this project, [report it privately on GitHub](https://github.com/MathBorgess/ai-security-wiki/security/advisories/new). If you cannot access the form, open an issue asking for a private coordination channel without including any details of the vulnerability. Do not publish live credentials, customer information or an exploit against an unrelated target in an issue.

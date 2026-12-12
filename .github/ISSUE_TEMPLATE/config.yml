@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Report a vulnerability privately
+    url: https://github.com/MathBorgess/ai-security-wiki/security/advisories/new
+    about: Report security vulnerabilities in this project. Do not disclose them in public issues.
+  - name: Ask a question
+    url: https://github.com/MathBorgess/ai-security-wiki/discussions
+    about: Use Discussions for questions and general feedback.
