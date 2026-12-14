@@ -8,6 +8,7 @@ import { researchReferences } from '../src/references.mjs';
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 export const DEFAULT_URL = 'https://mathborgess.github.io/ai-security-wiki/';
 const REPO = 'https://github.com/MathBorgess/ai-security-wiki';
+const RESEARCH_MANIFEST = 'sources/research.json';
 export const escapeHtml = text => String(text).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const stripFrontmatter = text => text.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, '');
 const slug = text => text.normalize('NFKD').replace(/\p{Diacritic}/gu, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -49,6 +50,7 @@ export function renderMarkdown(text, source, sources, base, markdown = false) {
     const [path, fragment] = href.split('#');
     const resolved = posix.normalize(posix.join(posix.dirname(source), decodeURIComponent(path)));
     if (sources.has(resolved)) return new URL(markdown ? mdPath(resolved) : pagePath(resolved), base).href + (fragment ? `#${fragment}` : '');
+    if (resolved === RESEARCH_MANIFEST) return new URL(resolved, base).href + (fragment ? `#${fragment}` : '');
     // Files that are not public documentation remain explicit repository links.
     return `${REPO}/blob/main/${resolved.split('/').map(encodeURIComponent).join('/')}` + (fragment ? `#${fragment}` : '');
   };
@@ -145,7 +147,7 @@ export function buildSite({ output = resolve(ROOT, '_site'), url = DEFAULT_URL }
     cpSync(resolve(ROOT, `node_modules/@fontsource-variable/${family}/files/${filename}`), resolve(output, `assets/${filename}`));
     cpSync(resolve(ROOT, `node_modules/@fontsource-variable/${family}/LICENSE`), resolve(output, `assets/${family}-LICENSE.txt`));
   }
-  for (const file of ['data/catalog.json', 'sources/manifest.json', 'sources/research.json', 'THIRD_PARTY_NOTICES.txt', 'CITATION.cff']) { mkdirSync(dirname(resolve(output, file)), { recursive: true }); cpSync(resolve(ROOT, file), resolve(output, file)); }
+  for (const file of ['data/catalog.json', 'sources/manifest.json', RESEARCH_MANIFEST, 'THIRD_PARTY_NOTICES.txt', 'CITATION.cff']) { mkdirSync(dirname(resolve(output, file)), { recursive: true }); cpSync(resolve(ROOT, file), resolve(output, file)); }
   const index = pages.map(p => `- [${p.title}](${p.markdown})`).join('\n');
   emit('document-index.md', '# Complete document index\n\n' + index + '\n');
   const llms = readFileSync(resolve(ROOT, 'llms.txt'), 'utf8').replace(/\]\(([^)]+)\)/g, (all, link) => /^https?:/i.test(link) ? all : `](${new URL(link, base).href})`);
