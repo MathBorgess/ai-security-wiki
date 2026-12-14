@@ -6,6 +6,29 @@ Criei este projeto para aprofundar meu aprendizado em segurança de IA e compart
 
 [Explorar o site](https://mathborgess.github.io/ai-security-wiki/) · [Abrir a wiki](wiki/index.md) · [Instalar o MCP](docs/mcp.md) · [Conhecer os limites](docs/validation.md)
 
+## Resultado em 5 minutos
+
+Veja um resumo dos riscos e controles para um assistente de suporte com IA fictício. Você precisa de Git, Node.js 22 ou mais recente e npm. Não precisa de chave de API, conta no Databricks nem de outro aplicativo MCP.
+
+```sh
+git clone https://github.com/MathBorgess/ai-security-wiki.git
+cd ai-security-wiki
+npm ci --ignore-scripts
+npm run demo
+```
+
+O cliente do SDK do MCP incluído no repositório inicia o servidor local via stdio e imprime um resumo em JSON: quatro modelos de implantação, **75 riscos** e **71 controles**. O resultado delimita o escopo de um exemplo sintético; não inspeciona nem altera um sistema real.
+
+**Clientes MCP testados:** o cliente do SDK para Node.js incluído no repositório (`npm run demo`) e a CLI do [MCP Inspector](https://github.com/modelcontextprotocol/inspector) 2.19.0. Para experimentar o Inspector, use o Node.js 24.22.1 ou mais recente da série 24.x e execute este comando na pasta clonada:
+
+```sh
+npx --yes --package=@modelcontextprotocol/inspector@2.19.0 mcp-inspector \
+  --cli node ./src/server.mjs --method tools/call \
+  --tool-name get_control --tool-arg control_id=DASF-72
+```
+
+Procure por `DASF-72`, “Securely store and reuse agent state”, na resposta. Nenhum dos comandos exige configurar um caminho absoluto manualmente. Para outros clientes MCP locais, veja os [exemplos de configuração](docs/clients.md).
+
 ## Por onde começar
 
 - [Checklist de segurança de agentes](guides/agent-security-checklist.md): arquitetura, permissões e evidências.
@@ -33,7 +56,7 @@ Isso não significa que essa falha existe no seu sistema. É um **exemplo sinté
 
 Snapshot de 22/10/2026: 97 riscos, 73 controles, 804 relações e sete modelos de implantação. O conteúdo reutilizável está em inglês; o prompt e a ferramenta de explicação orientam o agente a responder em português quando solicitado. Os trechos originais da fonte conservam seu idioma.
 
-Para instalar, siga os comandos do [README principal](README.md). O MCP roda localmente, sem chave de modelo e sem conta Databricks. Ele fornece conhecimento e planos; a inspeção do seu sistema depende das ferramentas e permissões do agente que o utiliza.
+O MCP roda localmente e fornece conhecimento e planos; a inspeção do seu sistema depende das ferramentas e permissões do agente que o utiliza.
 
 A biblioteca complementar foi consultada em 23/10/2026, com revisões fixadas e origem explícita. Busque `PentAGI` ou `Cloudflare` com `search_knowledge`, usando `kind: "reference"`, e leia o resultado com `get_reference`. Os seis novos guias aparecem também na busca do site. O catálogo DASF permanece separado; nenhuma instalação, execução de pentest ou auditoria de alvo foi realizada para essa adição.
 
