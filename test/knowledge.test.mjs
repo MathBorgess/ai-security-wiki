@@ -94,7 +94,10 @@ test('supplemental research is discoverable with separate provenance and strict 
     assert(!Object.hasOwn(record, 'text'), 'Search returns bounded summaries, not full documents');
   }
   assert(invoke('search_knowledge', { query: 'auditoria seguranca', kind: 'reference' }).results.some(r => r.name === 'cloudflare-audit'));
+  assert(invoke('search_knowledge', { query: 'spikee', kind: 'reference' }).results.some(r => r.name === 'spikee-evaluation'));
+  assert(invoke('search_knowledge', { query: 'Jason Haddix', kind: 'reference' }).results.some(r => r.name === 'jason-haddix'));
   assert.equal(invoke('search_knowledge', { query: 'PentAGI', kind: 'risk' }).total, 0);
+  assert.equal(invoke('search_knowledge', { query: 'spikee', kind: 'risk' }).total, 0);
   for (const [kind, count] of [['risk', 97], ['control', 73]]) {
     const found = invoke('search_knowledge', { query: 'DASF', kind });
     assert.equal(found.total, count);
