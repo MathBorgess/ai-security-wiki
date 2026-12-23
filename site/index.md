@@ -40,4 +40,4 @@ The website is a readable reference. The local MCP provides tools. A catalog mat
 
 ## Explore the reference
 
-Choose a risk, control or research guide below, or navigate by [system component and deployment pattern](../wiki/index.md). The six research guides are complementary project references; the DASF snapshot still contains 97 risks and 73 controls. Preserve unknowns and combine every pattern present in your architecture.
+Choose a risk, control or research guide below, or navigate by [system component and deployment pattern](../wiki/index.md). The research and study guides are complementary project references; the DASF snapshot still contains 97 risks and 73 controls. Preserve unknowns and combine every pattern present in your architecture.

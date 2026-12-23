@@ -12,6 +12,8 @@ export const references = {
   'security-research': 'wiki/research/index.md', pentagi: 'wiki/research/pentagi.md',
   'cloudflare-audit': 'wiki/research/cloudflare-security-audit.md', 'red-blue-field': 'wiki/research/red-blue-field.md',
   'evidence-playbook': 'guides/evidence-driven-audit.md', 'coverage-template': 'wiki/templates/coverage-ledger.md',
+  'jason-haddix': 'wiki/research/jason-haddix.md', 'jhaddix-inventory': 'wiki/research/jhaddix-inventory.md',
+  'jason-haddix-media': 'wiki/research/jason-haddix-media.md', 'spikee-evaluation': 'wiki/research/spikee-evaluation.md',
 };
 export const researchSources = JSON.parse(readFileSync(new URL('../sources/research.json', import.meta.url), 'utf8'));
 const sourceIds = {
@@ -23,6 +25,10 @@ const aliases = {
   'cloudflare-audit': 'security audit skill auditoria seguranca verificacao',
   'evidence-playbook': 'audit evidence hypothesis cobertura hipotese correcao reteste',
   'coverage-template': 'coverage ledger cobertura auditoria',
+  'jason-haddix': 'jhaddix TBHM HUNT recon reconnaissance attack surface reconhecimento',
+  'jhaddix-inventory': 'Jason Haddix repositories repositorios forks',
+  'jason-haddix-media': 'jhaddix PITAX Arcanum podcasts talks videos',
+  'spikee-evaluation': 'spikee ReversecLabs guardrail judge canary avaliacao',
 };
 export function readReference(name) {
   if (!Object.hasOwn(references, name)) throw new Error('Unknown reference');
@@ -43,5 +49,5 @@ export const referenceRecords = Object.entries(references).map(([name, path]) =>
     text, aliases: aliases[name] || '',
   };
 });
-export const researchReferences = referenceRecords.filter(r => Object.hasOwn(sourceIds, r.name));
+export const researchReferences = referenceRecords.filter(r => Object.hasOwn(sourceIds, r.name) || r.path.startsWith('wiki/research/'));
 export const referenceSummary = ({ text, aliases, ...summary }) => summary;
