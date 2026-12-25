@@ -106,6 +106,16 @@ test('supplemental research is discoverable with separate provenance and strict 
   assert.equal(invoke('search_knowledge', { query: '^.*$', kind: 'reference' }).total, 0);
 });
 
+test('search preserves normalization and the serialized field boundaries', () => {
+  const query = 'ＰＥＮＴＥＳＴＡＧＩ\tInvestigação "aliases"';
+  const result = invoke('search_knowledge', { query, kind: 'reference' });
+  assert.equal(result.query, query);
+  assert.deepEqual(result.results.map(r => r.name), ['pentagi']);
+  assert(!Object.hasOwn(result.results[0], 'aliases'));
+  assert.equal(invoke('search_knowledge', { query: '"source_ids"', kind: 'reference' }).total, 0);
+  assert.equal(invoke('search_knowledge', { query: '"control_ids"', kind: 'risk' }).total, catalog.risks.length);
+});
+
 test('audit outputs link supplemental methods without changing DASF risk selection', () => {
   const plan = invoke('build_audit_plan', { deployment_patterns: ['agentic-ai'] });
   assert.equal(plan.risk_register.length, 35);

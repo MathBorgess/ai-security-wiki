@@ -40,6 +40,15 @@ export const schemas = {
 const provenance = () => ({ framework: 'DASF', version: catalog.version, snapshot: catalog.retrieved_on, source: catalog.source_url, source_sha256: catalog.source_sha256 });
 const riskSummary = r => ({ id: r.id, title: r.title, component: r.component, subcomponent: r.subcomponent, control_ids: r.control_ids, uri: `dasf://risk/${r.number}`, source: r.source });
 const controlSummary = c => ({ id: c.id, title: c.title, uri: `dasf://control/${c.number}`, source: c.source });
+const normalizeSearchText = s => s.normalize('NFKD').replace(/\p{Diacritic}/gu, '').toLowerCase();
+const searchRecord = (kind, item, summary) => ({ text: normalizeSearchText(JSON.stringify(item)), result: { kind, ...summary } });
+const searchRecords = {
+  risk: catalog.risks.map(r => searchRecord('risk', r, riskSummary(r))),
+  control: catalog.controls.map(c => searchRecord('control', c, controlSummary(c))),
+  reference: referenceRecords.map(r => searchRecord('reference',
+    { name: r.name, title: r.title, text: r.text, aliases: r.aliases }, referenceSummary(r))),
+};
+searchRecords.all = [...searchRecords.risk, ...searchRecords.control, ...searchRecords.reference];
 const riskById = new Map(catalog.risks.flatMap(r => [[r.id.toLowerCase(), r], [r.number, r], [r.source_id.toLowerCase(), r]]));
 const controlById = new Map(catalog.controls.flatMap(c => [[c.id.toLowerCase(), c], [`dasf ${c.number}`, c], [String(c.number), c]]));
 export function getRisk(id) {
@@ -100,16 +109,10 @@ export const handlers = {
       cautions: ['No and blank are distinct source values. Neither proves the risk is absent in a specific system.', catalog.graph_policy, ...(deployment_patterns.includes('agentic-ai') && deployment_patterns.length === 1 ? ['Agentic-only scope selects 35 agent risks. Confirm supporting RAG, foundation, external and training patterns before finalizing the scope.'] : [])], boundaries };
   },
   search_knowledge({ query, kind, offset, limit }) {
-    const norm = s => s.normalize('NFKD').replace(/\p{Diacritic}/gu, '').toLowerCase();
-    const terms = norm(query).split(/\s+/);
-    const records = [
-      ...(['all', 'risk'].includes(kind) ? catalog.risks.map(r => ({ kind: 'risk', item: r, summary: riskSummary(r) })) : []),
-      ...(['all', 'control'].includes(kind) ? catalog.controls.map(c => ({ kind: 'control', item: c, summary: controlSummary(c) })) : []),
-      ...(['all', 'reference'].includes(kind) ? referenceRecords.map(r => ({ kind: 'reference', item: { name: r.name, title: r.title, text: r.text, aliases: r.aliases }, summary: referenceSummary(r) })) : []),
-    ];
-    const matches = records.filter(r => terms.every(term => norm(JSON.stringify(r.item)).includes(term)));
+    const terms = normalizeSearchText(query).split(/\s+/);
+    const matches = searchRecords[kind].filter(r => terms.every(term => r.text.includes(term)));
     return { provenance: provenance(), query, total: matches.length, offset, next_offset: offset + limit < matches.length ? offset + limit : null,
-      results: matches.slice(offset, offset + limit).map(r => ({ kind: r.kind, ...r.summary })),
+      results: matches.slice(offset, offset + limit).map(r => ({ ...r.result })),
       provenance_scope: 'Top-level provenance describes the DASF catalog only. Reference results carry their own project/source provenance.',
       search_semantics: 'Case/accent-insensitive literal AND terms over catalog fields or allowlisted reference titles, text and aliases; no embedding or model inference' };
   },
