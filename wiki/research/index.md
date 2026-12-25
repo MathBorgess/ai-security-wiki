@@ -16,7 +16,7 @@ Start with [system classification](../methodology.md). ML, GenAI and agentic fea
 
 ## Provenance and reuse
 
-Inspected on **2026-10-23**, at the revisions already used by the public Red Blue Field reference blueprint. This is a reproducible reading selection, not a claim to track the newest upstream revision. The [source manifest](../../sources/research.json) records commits, inspected paths, licenses and limits; [S7–S9](../sources.md#complementary-research) provide the human-readable register.
+Inspected on **2026-10-23**, at the revisions already used by the public Red Blue Field reference blueprint. This is a reproducible reading selection, not a claim to track the newest upstream revision. The [source manifest JSON](../../sources/research.json) records commits, inspected paths, licenses and limits; [S7–S9](../sources.md#complementary-research) provide the human-readable register.
 
 The pages are original summaries and explicitly marked adaptations. Upstream code, prompts, schemas and validators are not bundled or executed. MIT notices for PentAGI and Cloudflare are retained in [third-party notices](../../THIRD_PARTY_NOTICES.txt). Linking the laboratory does not import its source or private experiment records. None of these organizations endorses this wiki.
 

@@ -42,7 +42,12 @@ test('research pages, search entries and machine provenance are published togeth
     assert(read(`${path}.html`).includes('rel="canonical"'));
     assert(read(`${path}.md`).includes('# '));
   }
-  const manifest = JSON.parse(read('sources/research.json'));
+  const manifestPath = 'sources/research.json';
+  const manifestUrl = new URL(manifestPath, DEFAULT_URL).href;
+  const [manifestLink] = read('wiki/research/index.html').matchAll(/href="([^"]+\/sources\/research\.json)"/g);
+  assert.equal(manifestLink?.[1], manifestUrl);
+  assert(read('wiki/research/index.md').includes(`](${manifestUrl})`));
+  const manifest = JSON.parse(read(manifestPath));
   assert.equal(manifest.inspected_on, '2026-10-23');
   assert.deepEqual(manifest.sources.map(s => s.id), ['S7', 'S8', 'S9']);
   assert(read('THIRD_PARTY_NOTICES.txt').includes('Copyright (c) 2025-2026 Cloudflare, Inc.'));
